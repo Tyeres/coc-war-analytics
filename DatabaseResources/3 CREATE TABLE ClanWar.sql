@@ -4,7 +4,7 @@ CREATE TABLE ClanWar (
     -- UTC times
     War_start_time DATETIME(3) UNIQUE NOT NULL,
     War_end_time DATETIME(3) UNIQUE NOT NULL,
-    Enemy_clan_tag VARCHAR(30) NOT NULL,
-    FOREIGN KEY (Enemy_clan_tag) REFERENCES enemyclan(Enemy_clan_tag) ON DELETE CASCADE
+    Enemy_clan_tag VARCHAR(15) NOT NULL,
+    FOREIGN KEY (Enemy_clan_tag) REFERENCES EnemyClan(Enemy_clan_tag) ON DELETE CASCADE
     );
     
