@@ -44,4 +44,6 @@ bin/
 ### Environment files ###
 .env
 .env.local
-ClashDatabase-1.0-SNAPSHOT.jar
+ClashDatabase-Local.jar
+ClashDatabase-Web.jar
+
