@@ -79,8 +79,8 @@ public class JDBC {
         // Get the member list from the JSON
         JSONArray memberList = (JSONArray) (((JSONObject) jsonObject.get("clan")).get("members"));
 
-        String selectSql = "SELECT 1 FROM Player WHERE Player_tag = ?";
-        String insertSql = "INSERT INTO Player (Player_tag, Player_name) VALUES (?, ?)";
+        String selectSql = "SELECT 1 FROM player WHERE Player_tag = ?";
+        String insertSql = "INSERT INTO player (Player_tag, Player_name) VALUES (?, ?)";
 
         try (PreparedStatement select = this.con.prepareStatement(selectSql);
              PreparedStatement insert = this.con.prepareStatement(insertSql)) {
@@ -114,8 +114,8 @@ public class JDBC {
         String enemyClanTag = (String) jsonOpponent.get("tag");
         String clanName = (String) jsonOpponent.get("name");
 
-        String selectSql = "SELECT 1 FROM EnemyClan WHERE Enemy_clan_tag = ?";
-        String insertSql = "INSERT INTO EnemyClan (Enemy_clan_tag, Enemy_clan_name) VALUES (?, ?)";
+        String selectSql = "SELECT 1 FROM enemyclan WHERE Enemy_clan_tag = ?";
+        String insertSql = "INSERT INTO enemyclan (Enemy_clan_tag, Enemy_clan_name) VALUES (?, ?)";
 
         // Check if the enemy clan is within the database. If not, add the clan.
         try (PreparedStatement select = this.con.prepareStatement(selectSql)) {
@@ -150,7 +150,7 @@ public class JDBC {
         String enemyClanTag = (String) ((JSONObject) jsonObject.get("opponent")).get("tag");
 
         // Add all the fields to the database
-        String sql = "INSERT INTO ClanWar (War_size, War_start_time, War_end_time, Enemy_clan_tag) VALUES (?, ?, ?, ?)";
+        String sql = "INSERT INTO clanwar (War_size, War_start_time, War_end_time, Enemy_clan_tag) VALUES (?, ?, ?, ?)";
         try (PreparedStatement preparedStatement = this.con.prepareStatement(sql)) {
             preparedStatement.setInt(1, warSize);
             preparedStatement.setObject(2, startTime); // LocalDateTime
@@ -171,7 +171,7 @@ public class JDBC {
         // Get the Clan_war_id for the current war
         int warID = getClanWarID(jsonObject);
 
-        String sql = "INSERT INTO WarParticipation (Player_tag, Clan_war_id, Map_position, Town_hall_level) VALUES (?, ?, ?, ?)";
+        String sql = "INSERT INTO warparticipation (Player_tag, Clan_war_id, Map_position, Town_hall_level) VALUES (?, ?, ?, ?)";
 
         int i = 0; // Counter to see how many times loop ran for analytics
         try (PreparedStatement preparedStatement = this.con.prepareStatement(sql)) {
@@ -205,7 +205,7 @@ public class JDBC {
         // We need to iterate through the list of players
         JSONArray listOfPlayers = (JSONArray) ((JSONObject) jsonObject.get("clan")).get("members");
 
-        String sql = "INSERT INTO WarAttack (Player_tag, Clan_war_id, War_attack_number, Stars, Destruction_percentage, Order_, Duration) VALUES (?, ?, ?, ?, ?, ?, ?)";
+        String sql = "INSERT INTO warattack (Player_tag, Clan_war_id, War_attack_number, Stars, Destruction_percentage, Order_, Duration) VALUES (?, ?, ?, ?, ?, ?, ?)";
 
         try (PreparedStatement preparedStatement = this.con.prepareStatement(sql)) {
             // Iterate through the list
@@ -259,7 +259,7 @@ public class JDBC {
     }
 
     /**
-    This method returns true if the clan war table has already been updated with the current war. If so, then the current war has already been added to the database.
+     This method returns true if the clan war table has already been updated with the current war. If so, then the current war has already been added to the database.
      */
     private boolean checkClanWarUpdateStatus(JSONObject jsonObject) throws SQLException {
         // We need to know if the clan war has been added to the database already.
@@ -268,7 +268,7 @@ public class JDBC {
 
         // Check if the clan war has already been added to the database.
         // We just need to know if a result is found.
-        String sql = "SELECT 1 FROM ClanWar WHERE War_start_time = ?";
+        String sql = "SELECT 1 FROM clanwar WHERE War_start_time = ?";
         try (PreparedStatement preparedStatement = this.con.prepareStatement(sql)) {
             preparedStatement.setObject(1, startTime); // LocalDateTime
             try (ResultSet resultSet = preparedStatement.executeQuery()) {
@@ -286,7 +286,7 @@ public class JDBC {
         // We will find the clan war by using the startTime
         LocalDateTime startTime = TimeConverter.toLocalDateTime((String) jsonObject.get("startTime"));
         // Query for the ID using this startTime
-        String sql = "SELECT Clan_war_id FROM ClanWar WHERE War_start_time = ?";
+        String sql = "SELECT Clan_war_id FROM clanwar WHERE War_start_time = ?";
         try (PreparedStatement preparedStatement = this.con.prepareStatement(sql)) {
             preparedStatement.setObject(1, startTime); // LocalDateTime
             try (ResultSet resultSet = preparedStatement.executeQuery()) {
